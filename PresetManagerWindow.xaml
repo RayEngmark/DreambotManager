@@ -1,0 +1,227 @@
+<Window x:Class="DreambotManager.PresetManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CLI Preset Manager" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Preset List -->
+        <Border Grid.Column="0" Background="#252526" BorderBrush="#3E3E42" BorderThickness="0,0,1,0">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="PRESETS" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+
+                <ListBox Name="PresetListBox" Grid.Row="1" Background="#1E1E1E" Foreground="White"
+                         BorderBrush="#3E3E42" SelectionChanged="PresetListBox_SelectionChanged"/>
+
+                <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                    <Button Content="+ New Preset" Click="NewPreset_Click" Background="#4CAF50"/>
+                    <Button Content="Delete Preset" Click="DeletePreset_Click" Background="#F44336" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Right: Preset Editor -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <TextBlock Text="CLI PRESET BUILDER" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+
+                <!-- Preset Name -->
+                <GroupBox Header="Preset Name" Foreground="White" Margin="0,0,0,15">
+                    <TextBox Name="PresetNameTextBox" FontSize="14" Padding="8"/>
+                </GroupBox>
+
+                <!-- Account Settings -->
+                <GroupBox Header="Account Settings" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Choose how to select account:" Foreground="LightGray" Margin="0,0,0,5"/>
+                        <RadioButton Name="UseNicknameRadio" Content="Use saved account nickname" Foreground="White"
+                                     IsChecked="True" Checked="AccountMethod_Changed" Margin="0,5,0,5"/>
+                        <RadioButton Name="UseCredentialsRadio" Content="Use username/password" Foreground="White"
+                                     Checked="AccountMethod_Changed" Margin="0,0,0,10"/>
+
+                        <!-- Nickname Option -->
+                        <StackPanel Name="NicknamePanel">
+                            <TextBlock Text="Account Nickname:" Foreground="LightGray" Margin="0,5,0,0"/>
+                            <TextBox Name="AccountNicknameTextBox"
+                                     Tag="Account 1"
+                                     ToolTip="The nickname you saved in DreamBot for this account"/>
+                        </StackPanel>
+
+                        <!-- Credentials Option -->
+                        <StackPanel Name="CredentialsPanel" Visibility="Collapsed">
+                            <TextBlock Text="Username/Email:" Foreground="LightGray" Margin="0,5,0,0"/>
+                            <TextBox Name="AccountUsernameTextBox"
+                                     Tag="player@example.com"
+                                     ToolTip="Your RuneScape login email or username"/>
+
+                            <TextBlock Text="Password:" Foreground="LightGray" Margin="0,10,0,0"/>
+                            <PasswordBox Name="AccountPasswordBox"
+                                         ToolTip="Your RuneScape password" Margin="0,5,0,0"/>
+
+                            <TextBlock Text="Bank PIN (optional):" Foreground="LightGray" Margin="0,10,0,0"/>
+                            <TextBox Name="BankPinTextBox"
+                                     Tag="1234"
+                                     ToolTip="Your bank PIN if you have one"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Script Settings -->
+                <GroupBox Header="Script Settings" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Script Name:" Foreground="LightGray" Margin="0,0,0,0"/>
+                        <TextBox Name="ScriptNameTextBox"
+                                 Tag="My Script Name"
+                                 ToolTip="Exact name of the script to auto-start"/>
+
+                        <TextBlock Text="Script Version (optional):" Foreground="LightGray" Margin="0,10,0,0"/>
+                        <TextBox Name="ScriptVersionTextBox"
+                                 Tag="1.0"
+                                 ToolTip="If multiple versions exist, specify which one"/>
+
+                        <TextBlock Text="Script Parameters (optional):" Foreground="LightGray" Margin="0,10,0,0"/>
+                        <TextBox Name="ScriptParamsTextBox"
+                                 Tag="Param1 Param2 Param3"
+                                 ToolTip="Script-specific parameters (must be last in CLI command)"
+                                 TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
+                        <TextBlock Text="⚠ Parameters must be supported by your script"
+                                   Foreground="Orange" FontSize="11" Margin="5,5,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Client Settings -->
+                <GroupBox Header="Client Settings" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <CheckBox Name="CovertModeCheckBox" Content="Enable Covert Mode" Foreground="White" Margin="0,5,0,5"
+                                  ToolTip="Enables DreamBot's Covert Mode for anti-detection"/>
+                        <CheckBox Name="FreshStartCheckBox" Content="Enable Fresh Start" Foreground="White" Margin="0,0,0,5"
+                                  ToolTip="Enables fresh start for the client"/>
+                        <CheckBox Name="MinimizedCheckBox" Content="Start Minimized" Foreground="White" Margin="0,0,0,10"
+                                  ToolTip="Forces the client to be minimized on start"/>
+
+                        <TextBlock Text="Game Layout:" Foreground="LightGray" Margin="0,5,0,0"/>
+                        <ComboBox Name="LayoutComboBox" Margin="0,5,0,10"
+                                  ToolTip="The game's layout preference (fixed, resizable classic, resizable modern)">
+                            <ComboBoxItem Content="No Preference" IsSelected="True"/>
+                            <ComboBoxItem Content="Fixed"/>
+                            <ComboBoxItem Content="Resizable Classic"/>
+                            <ComboBoxItem Content="Resizable Modern"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Render Mode:" Foreground="LightGray" Margin="0,0,0,0"/>
+                        <ComboBox Name="RenderModeComboBox" Margin="0,5,0,10"
+                                  ToolTip="Sets the client's rendering mode: all, script paint only, or none">
+                            <ComboBoxItem Content="All (Default)" IsSelected="True"/>
+                            <ComboBoxItem Content="Script Only"/>
+                            <ComboBoxItem Content="None"/>
+                        </ComboBox>
+
+                        <TextBlock Text="FPS Limit:" Foreground="LightGray" Margin="0,0,0,0"/>
+                        <TextBox Name="FpsTextBox"
+                                 Tag="30"
+                                 ToolTip="Sets the client's frames per second limit (e.g., 30, 60)"/>
+
+                        <TextBlock Text="Mouse Speed (1-100):" Foreground="LightGray" Margin="0,10,0,0"/>
+                        <TextBox Name="MouseSpeedTextBox"
+                                 Tag="50"
+                                 ToolTip="The mouse speed the client should use (1-100, where 100 = mouse hopping)"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- World Settings -->
+                <GroupBox Header="World Settings" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="World Selection:" Foreground="LightGray" Margin="0,0,0,5"/>
+                        <RadioButton Name="WorldAnyRadio" Content="Any world" Foreground="White"
+                                     IsChecked="True" Checked="WorldMethod_Changed" Margin="0,5,0,5"
+                                     ToolTip="Don't specify a world - use default"/>
+                        <RadioButton Name="WorldF2PRadio" Content="Random F2P world" Foreground="White"
+                                     Checked="WorldMethod_Changed" Margin="0,0,0,5"
+                                     ToolTip="Client will load into a random F2P world"/>
+                        <RadioButton Name="WorldMembersRadio" Content="Random Members world" Foreground="White"
+                                     Checked="WorldMethod_Changed" Margin="0,0,0,5"
+                                     ToolTip="Client will load into a random Members world"/>
+                        <RadioButton Name="WorldSpecificRadio" Content="Specific world number" Foreground="White"
+                                     Checked="WorldMethod_Changed" Margin="0,0,0,5"
+                                     ToolTip="Specify an exact world number (must be >300)"/>
+
+                        <TextBox Name="WorldNumberTextBox"
+                                 Tag="301"
+                                 ToolTip="World number (must be >300)"
+                                 Visibility="Collapsed" Margin="20,5,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Proxy Settings -->
+                <GroupBox Header="Proxy Settings (Optional)" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Proxy Selection:" Foreground="LightGray" Margin="0,0,0,5"/>
+                        <RadioButton Name="NoProxyRadio" Content="No proxy" Foreground="White"
+                                     IsChecked="True" Checked="ProxyMethod_Changed" Margin="0,5,0,5"/>
+                        <RadioButton Name="ProxyNicknameRadio" Content="Use saved proxy nickname" Foreground="White"
+                                     Checked="ProxyMethod_Changed" Margin="0,0,0,5"/>
+                        <RadioButton Name="ProxyManualRadio" Content="Enter proxy manually" Foreground="White"
+                                     Checked="ProxyMethod_Changed" Margin="0,0,0,10"/>
+
+                        <!-- Nickname Option -->
+                        <StackPanel Name="ProxyNicknamePanel" Visibility="Collapsed">
+                            <TextBlock Text="Proxy Nickname:" Foreground="LightGray" Margin="0,5,0,0"/>
+                            <TextBox Name="ProxyNicknameTextBox"
+                                     Tag="US Proxy"
+                                     ToolTip="The nickname you saved in DreamBot for this proxy"/>
+                        </StackPanel>
+
+                        <!-- Manual Option -->
+                        <StackPanel Name="ProxyManualPanel" Visibility="Collapsed">
+                            <TextBlock Text="Proxy Host:" Foreground="LightGray" Margin="0,5,0,0"/>
+                            <TextBox Name="ProxyHostTextBox"
+                                     Tag="proxy.example.com"
+                                     ToolTip="Proxy server address"/>
+
+                            <TextBlock Text="Proxy Port:" Foreground="LightGray" Margin="0,10,0,0"/>
+                            <TextBox Name="ProxyPortTextBox"
+                                     Tag="8080"
+                                     ToolTip="Proxy port number"/>
+
+                            <TextBlock Text="Proxy Username (if required):" Foreground="LightGray" Margin="0,10,0,0"/>
+                            <TextBox Name="ProxyUserTextBox"
+                                     Tag="proxyuser"
+                                     ToolTip="Proxy authentication username"/>
+
+                            <TextBlock Text="Proxy Password (if required):" Foreground="LightGray" Margin="0,10,0,0"/>
+                            <PasswordBox Name="ProxyPasswordBox"
+                                         ToolTip="Proxy authentication password"/>
+                        </StackPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Generated Command Preview -->
+                <GroupBox Header="Generated CLI Command" Foreground="White" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Name="GeneratedCommandTextBlock"
+                                   FontFamily="Consolas" FontSize="12"
+                                   Foreground="LightGreen" TextWrapping="Wrap"
+                                   Text="Configure settings above to generate command..."/>
+                        <Button Content="Copy to Clipboard" Click="CopyCommand_Click"
+                                Margin="0,10,0,0" Width="150" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Save Button -->
+                <Button Name="SavePresetButton" Content="Save Preset" Click="SavePreset_Click"
+                        FontSize="16" Height="45" Background="#4CAF50" Margin="0,10,0,20"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

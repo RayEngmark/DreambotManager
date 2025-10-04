@@ -1,0 +1,268 @@
+<Window x:Class="DreambotManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dreambot Manager" Height="800" Width="1400"
+        Background="#1E1E1E"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1C97EA"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#005A9E"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#28A745"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#34CE57"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E4606D"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#6C757D"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#868E96"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Control Panel -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#252526" BorderBrush="#3E3E42" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="15">
+                    <!-- Header -->
+                    <StackPanel Margin="0,0,0,25">
+                        <TextBlock Text="DREAMBOT MANAGER"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#007ACC"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="Multi-Client Bot Manager"
+                                   FontSize="11"
+                                   Foreground="#858585"/>
+                    </StackPanel>
+
+                    <!-- Dreambot JAR Path -->
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="DREAMBOT JAR"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#858585"
+                                   Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Name="JarPathTextBox"
+                                     Grid.Column="0"
+                                     Background="#3C3C3C"
+                                     Foreground="White"
+                                     BorderBrush="#555555"
+                                     Padding="8"
+                                     BorderThickness="1"/>
+                            <Button Name="BrowseButton"
+                                    Content="Browse"
+                                    Grid.Column="1"
+                                    Click="Browse_Click"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="5,0,0,0"
+                                    Padding="12,8"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Quick Launch Section -->
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="QUICK LAUNCH"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#858585"
+                                   Margin="0,0,0,8"/>
+                        <Button Name="AddClientButton"
+                                Content="+ Launch New Client"
+                                Click="AddClient_Click"
+                                Style="{StaticResource SuccessButton}"
+                                Height="45"
+                                FontSize="14"
+                                FontWeight="SemiBold"/>
+                        <TextBlock Text="Launches a fresh Dreambot client in the grid"
+                                   Foreground="#858585"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"
+                                   Margin="5,8,5,0"/>
+                    </StackPanel>
+
+                    <!-- CLI Presets -->
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="CLI PRESETS"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#858585"
+                                   Margin="0,0,0,8"/>
+                        <ComboBox Name="CLIPresetComboBox"
+                                  Background="#3C3C3C"
+                                  Foreground="White"
+                                  BorderBrush="#555555"
+                                  Padding="8"
+                                  Margin="0,0,0,8"/>
+                        <Button Name="LaunchWithCLIButton"
+                                Content="Launch with CLI Args"
+                                Click="LaunchPreset_Click"
+                                Style="{StaticResource ModernButton}"/>
+                        <Button Name="ManageCLIButton"
+                                Content="Manage CLI Presets"
+                                Click="ManagePresets_Click"
+                                Style="{StaticResource SecondaryButton}"/>
+                    </StackPanel>
+
+                    <!-- Farm Presets -->
+                    <StackPanel Margin="0,0,0,20">
+                        <TextBlock Text="FARM PRESETS"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#858585"
+                                   Margin="0,0,0,8"/>
+                        <ComboBox Name="PresetComboBox"
+                                  SelectionChanged="PresetComboBox_SelectionChanged"
+                                  Background="#3C3C3C"
+                                  Foreground="White"
+                                  BorderBrush="#555555"
+                                  Padding="8"
+                                  Margin="0,0,0,8"/>
+                        <Button Name="LoadPresetButton"
+                                Content="Load Farm Preset"
+                                Click="LoadPreset_Click"
+                                Style="{StaticResource ModernButton}"/>
+                        <Button Name="SaveCurrentSetupButton"
+                                Content="Save Current Setup"
+                                Click="SaveCurrentSetup_Click"
+                                Style="{StaticResource SuccessButton}"/>
+                        <Button Name="DeletePresetButton"
+                                Content="Delete Selected Preset"
+                                Click="DeletePreset_Click"
+                                Style="{StaticResource DangerButton}"/>
+                    </StackPanel>
+
+                    <!-- Actions -->
+                    <StackPanel Margin="0,0,0,0">
+                        <TextBlock Text="ACTIONS"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#858585"
+                                   Margin="0,0,0,8"/>
+                        <Button Name="ResourcesButton"
+                                Content="📊 Resource Monitor"
+                                Click="ShowResources_Click"
+                                Style="{StaticResource SecondaryButton}"/>
+                        <Button Name="StopAllButton"
+                                Content="⏹ Stop All Clients"
+                                Click="StopAll_Click"
+                                Style="{StaticResource DangerButton}"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Right Grid Panel -->
+        <Border Grid.Row="0" Grid.Column="1" Background="#2D2D30">
+            <Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid Name="ClientGrid" Background="#2D2D30"/>
+                </ScrollViewer>
+
+                <!-- Empty State -->
+                <StackPanel Name="EmptyStatePanel"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Visibility="Visible">
+                    <TextBlock Text="🤖"
+                               FontSize="72"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,20"/>
+                    <TextBlock Text="No Clients Running"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="#666666"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+                    <TextBlock Text="Click 'Launch New Client' to get started"
+                               FontSize="14"
+                               Foreground="#858585"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                Background="#007ACC"
+                BorderBrush="#005A9E"
+                BorderThickness="0,1,0,0"
+                Padding="15,8">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="●" Foreground="#28A745" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Name="StatusText"
+                               Text="Ready"
+                               Foreground="White"
+                               FontSize="12"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Name="ClientCountText"
+                           Text="0 Clients"
+                           Foreground="White"
+                           FontSize="12"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
